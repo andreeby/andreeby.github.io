@@ -1,0 +1,100 @@
+/* =====================================================================
+   Pantalla de carga unica (pantallaCarga.js)
+   Logo Y: se dibuja con tinta de neon cian, se rellena, brilla y respira.
+   ===================================================================== */
+.pc {
+  --pc-cian: #3df0ff;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(8, 44, 66, 0.55), transparent 62%),
+    #02030a;
+  color: #9fd8ff;
+  opacity: 1;
+  transition: opacity 0.7s ease;          /* = DURACION_SALIDA en pantallaCarga.js */
+}
+
+.pc.saliendo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pc-centro {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  transition: transform 0.7s ease;
+}
+
+.pc.saliendo .pc-centro { transform: scale(1.07); }
+
+/* ---------- logo ---------- */
+.pc-logo {
+  width: clamp(96px, 17vmin, 168px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px rgba(61, 240, 255, 0.5));
+}
+
+.pc-relleno {
+  fill: url(#pc-degradado);
+  opacity: 0;
+}
+
+.pc-tinta path {
+  fill: none;
+  stroke: var(--pc-cian);
+  stroke-width: 8;                         /* en unidades del logo (~2px en pantalla) */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pc-puntas circle {
+  fill: #eaffff;
+  filter: drop-shadow(0 0 6px var(--pc-cian)) drop-shadow(0 0 14px var(--pc-cian));
+}
+
+/* cuando ya esta relleno y sigue cargando: respira */
+.pc.lista .pc-logo {
+  animation: pc-respira 2.4s ease-in-out infinite;
+}
+
+@keyframes pc-respira {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(61, 240, 255, 0.45)); }
+  50%      { filter: drop-shadow(0 0 22px rgba(61, 240, 255, 0.9)); }
+}
+
+/* ---------- barra y porcentaje ---------- */
+.pc-barra {
+  width: clamp(120px, 22vmin, 200px);
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(61, 240, 255, 0.15);
+}
+
+.pc-barra i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #19d3c5, var(--pc-cian));
+  box-shadow: 0 0 10px rgba(61, 240, 255, 0.7);
+}
+
+.pc-texto {
+  font: 0.8rem/1 ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(159, 216, 255, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc,
+  .pc-centro { transition: none; }
+  .pc.lista .pc-logo { animation: none; }
+}

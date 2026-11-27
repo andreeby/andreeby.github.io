@@ -1,0 +1,348 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #02030a;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas {
+  display: block;
+}
+/* ---------- Botones de navegacion ---------- */
+.nav-ui {
+  position: fixed;
+  inset: auto 0 0 0;
+  padding: 0 clamp(14px, 3vw, 32px) max(clamp(14px, 3vw, 32px), env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;          /* solo los botones reciben clics, el resto deja pasar el mouse al canvas */
+  z-index: 5;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.nav-ui.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.nav-grupo {
+  display: grid;
+  gap: 8px;
+}
+
+.nav-pad {
+  grid-template-columns: repeat(3, var(--nav-size));
+  grid-template-areas:
+    ". up ."
+    "left . right"
+    ". down .";
+}
+
+.nav-zoom {
+  grid-template-columns: var(--nav-size);
+}
+
+.nav-ui {
+  --nav-size: clamp(46px, 7vmin, 60px);
+  --nav-cian: #3df0ff;
+}
+
+.nav-btn[data-dir="adelante"] { grid-area: up; }
+.nav-btn[data-dir="izquierda"] { grid-area: left; }
+.nav-btn[data-dir="derecha"] { grid-area: right; }
+.nav-btn[data-dir="atras"] { grid-area: down; }
+
+.nav-btn {
+  pointer-events: auto;
+  width: var(--nav-size);
+  height: var(--nav-size);
+  display: grid;
+  place-items: center;
+  font: 600 1.05rem/1 system-ui, sans-serif;
+  color: #9fd8ff;
+  background: rgba(7, 24, 46, 0.55);
+  border: 1px solid rgba(61, 240, 255, 0.3);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;            /* evita que el navegador interprete el gesto como scroll/zoom */
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+              box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.nav-btn:hover {
+  border-color: rgba(61, 240, 255, 0.65);
+}
+
+.nav-btn:focus-visible {
+  outline: 2px solid var(--nav-cian);
+  outline-offset: 3px;
+}
+
+/* Se enciende con teclado, mouse o toque */
+.nav-btn.activo {
+  color: #02121f;
+  background: var(--nav-cian);
+  border-color: var(--nav-cian);
+  box-shadow: 0 0 18px rgba(61, 240, 255, 0.75), 0 0 42px rgba(61, 240, 255, 0.35);
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-ui,
+  .nav-btn {
+    transition: none;
+  }
+}* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #02030a;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas {
+  display: block;
+}
+/* ---------- Botones de navegacion ---------- */
+.nav-ui {
+  position: fixed;
+  inset: auto 0 0 0;
+  padding: 0 clamp(14px, 3vw, 32px) max(clamp(14px, 3vw, 32px), env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;          /* solo los botones reciben clics, el resto deja pasar el mouse al canvas */
+  z-index: 5;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.nav-ui.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.nav-grupo {
+  display: grid;
+  gap: 8px;
+}
+
+.nav-pad {
+  grid-template-columns: repeat(3, var(--nav-size));
+  grid-template-areas:
+    ". up ."
+    "left . right"
+    ". down .";
+}
+
+.nav-zoom {
+  grid-template-columns: var(--nav-size);
+}
+
+.nav-ui {
+  --nav-size: clamp(46px, 7vmin, 60px);
+  --nav-cian: #3df0ff;
+}
+
+.nav-btn[data-dir="adelante"] { grid-area: up; }
+.nav-btn[data-dir="izquierda"] { grid-area: left; }
+.nav-btn[data-dir="derecha"] { grid-area: right; }
+.nav-btn[data-dir="atras"] { grid-area: down; }
+
+.nav-btn {
+  pointer-events: auto;
+  width: var(--nav-size);
+  height: var(--nav-size);
+  display: grid;
+  place-items: center;
+  font: 600 1.05rem/1 system-ui, sans-serif;
+  color: #9fd8ff;
+  background: rgba(7, 24, 46, 0.55);
+  border: 1px solid rgba(61, 240, 255, 0.3);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;            /* evita que el navegador interprete el gesto como scroll/zoom */
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+              box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.nav-btn:hover {
+  border-color: rgba(61, 240, 255, 0.65);
+}
+
+.nav-btn:focus-visible {
+  outline: 2px solid var(--nav-cian);
+  outline-offset: 3px;
+}
+
+/* Se enciende con teclado, mouse o toque */
+.nav-btn.activo {
+  color: #02121f;
+  background: var(--nav-cian);
+  border-color: var(--nav-cian);
+  box-shadow: 0 0 18px rgba(61, 240, 255, 0.75), 0 0 42px rgba(61, 240, 255, 0.35);
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-ui,
+  .nav-btn {
+    transition: none;
+  }
+}
+
+
+/* ---------- Libros y mangas (estanteria) ---------- */
+.libro-tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  pointer-events: none;
+  padding: 7px 13px;
+  font: 600 0.85rem/1.3 system-ui, sans-serif;
+  color: #d8f6ff;
+  background: rgba(7, 24, 46, 0.78);
+  border: 1px solid rgba(61, 240, 255, 0.35);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.libro-tip.visible {
+  opacity: 1;
+}
+
+.libro-tip small {
+  display: block;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.libro-info {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: 50%;
+  z-index: 6;
+  width: min(92vw, 520px);
+  padding: 12px 18px 14px;
+  text-align: center;
+  color: #d8f6ff;
+  background: rgba(7, 24, 46, 0.6);
+  border: 1px solid rgba(61, 240, 255, 0.3);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;           /* solo el boton X recibe clics */
+  opacity: 0;
+  transform: translate(-50%, -14px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.libro-info.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.libro-info-tipo {
+  font: 600 0.7rem/1 ui-monospace, "Cascadia Code", Consolas, monospace;
+  letter-spacing: 0.3em;
+  color: #3df0ff;
+  margin-bottom: 6px;
+}
+
+.libro-info-titulo {
+  font: 700 1.25rem/1.25 Georgia, "Times New Roman", serif;
+  color: #ffffff;
+}
+
+.libro-info-autor {
+  margin-top: 2px;
+  font: italic 0.95rem/1.3 Georgia, "Times New Roman", serif;
+  opacity: 0.8;
+}
+
+.libro-info-pista {
+  margin-top: 8px;
+  font: 400 0.75rem/1.3 system-ui, sans-serif;
+  opacity: 0.55;
+}
+
+.libro-cerrar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font: 600 0.95rem/1 system-ui, sans-serif;
+  color: #9fd8ff;
+  background: rgba(7, 24, 46, 0.55);
+  border: 1px solid rgba(61, 240, 255, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.libro-info.visible .libro-cerrar {
+  pointer-events: auto;
+}
+
+.libro-cerrar:hover {
+  color: #02121f;
+  background: #3df0ff;
+  border-color: #3df0ff;
+}
+
+.libro-cerrar:focus-visible {
+  outline: 2px solid #3df0ff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .libro-tip,
+  .libro-info {
+    transition: none;
+  }
+}
