@@ -540,6 +540,25 @@ export const ITCH = {
 //  Formato "caso de estudio": texto a la izquierda, capturas a la derecha.
 //  No hay enlaces: no todos los proyectos estan publicados.
 //
+//  ESTRUCTURA RECOMENDADA DE `secciones` (en este orden):
+//    1. Qué es                      -> que es, en una o dos frases, con el tipo de aplicacion
+//    2. Qué problema resuelve       -> el problema real, no la tecnologia
+//    3. A quién beneficia           -> quien lo usa
+//    4. Stack técnico               -> CADA tecnologia con su nombre correcto + PARA QUE la usaste
+//    5. Decisiones técnicas         -> el "como" y el "por que" (arquitectura, seguridad, rendimiento)
+//    6. Retos y aprendizajes        -> que fue dificil y que aprendiste
+//
+//  Formato de cada linea del Stack técnico:
+//    'Tecnología — qué hace en el proyecto.'
+//  (el nombre va primero y completo: "FastAPI", no "API"; "SQLAlchemy (ORM)", no "base de datos")
+//
+//  Los campos `lenguajes` y `herramientas` son las etiquetas resumidas que se ven abajo:
+//    lenguajes:    solo lenguajes (JavaScript, Python, SQL, GLSL, C#, HTML, CSS)
+//    herramientas: frameworks, librerias, motores, bases de datos y servicios
+//
+//  Los comentarios "// VERIFICAR:" marcan datos que deduje del contexto y que debes
+//  confirmar o corregir segun lo que realmente hiciste. Borra el comentario al confirmarlo.
+//
 //  Plantilla:
 //  {
 //    id: 'mi-proyecto',                       // unico, sin espacios
@@ -549,7 +568,7 @@ export const ITCH = {
 //    resumen: 'Una o dos frases.',
 //    secciones: [                             // las que quieras, en este orden
 //      { titulo: 'Qué es', texto: '...' },
-//      { titulo: 'Cómo lo hice', lista: ['...', '...'] },
+//      { titulo: 'Stack técnico', lista: ['...', '...'] },
 //    ],
 //    lenguajes: ['JavaScript', 'HTML'],
 //    herramientas: ['Three.js'],
@@ -560,21 +579,24 @@ export const ITCH = {
 //  },
 // ---------------------------------------------------------------------
 export const PROYECTOS_DESARROLLO = [
+  // =====================================================================
+  //  MORPHOMOBILE
+  // =====================================================================
   {
     id: 'morphomobile',
     titulo: 'MorphoMobile',
-    tipo: 'Simulador educativo',
+    tipo: 'Simulador educativo 3D (WebGL)',
     color: '#22d3a7',
     resumen:
-      'Simulador interactivo de anatomía y patología, en español y pensado para móviles, '
-      + 'para que estudiantes de medicina exploren el cuerpo humano de forma visual.',
+      'Simulador interactivo de anatomía y patología en español, pensado para móviles, '
+      + 'que corre en el navegador con gráficos 3D en tiempo real y se distribuye desde itch.io.',
     secciones: [
       {
         titulo: 'Qué es',
         texto:
-          'Una aplicación que corre en el navegador y permite explorar estructuras anatómicas y sus '
-          + 'patologías en un entorno 3D interactivo. Combina lógica de programación con modelado 3D '
-          + 'y está publicada en itch.io.',
+          'Una aplicación web 3D en tiempo real que permite explorar estructuras anatómicas y sus '
+          + 'patologías de forma interactiva. Combina lógica de programación con modelado 3D '
+          + 'y está publicada en itch.io como contenido HTML5.',
       },
       {
         titulo: 'Qué problema resuelve',
@@ -590,12 +612,23 @@ export const PROYECTOS_DESARROLLO = [
           + 'y alteraciones del cuerpo humano a su ritmo.',
       },
       {
-        titulo: 'Cómo lo hice',
+        titulo: 'Stack técnico',
         lista: [
-          'Escena y modelos 3D renderizados en el navegador con Three.js.',
-          'Interfaz y lógica de interacción con JavaScript, HTML y CSS.',
-          'Modelos anatómicos preparados para ser ligeros y funcionar bien en dispositivos móviles.',
-          'Contenido y textos educativos redactados en español.',
+          'Three.js (WebGL) — motor 3D del navegador: escena, cámara, iluminación y renderizado de los modelos anatómicos en tiempo real.',
+          'JavaScript (módulos ES) — lógica de interacción con el modelo y navegación del contenido educativo.',
+          'HTML y CSS — interfaz propia, adaptada a pantallas táctiles y a distintos tamaños de móvil.',
+          'Blender — modelado y preparación de las mallas anatómicas.', // VERIFICAR: confirma que los modelos de este proyecto se hicieron/prepararon en Blender
+          'Formato glTF / GLB — formato de los modelos 3D cargados en la web.', // VERIFICAR: confirma que exportas a .glb
+          'itch.io — publicación y distribución del simulador como proyecto HTML5.',
+        ],
+      },
+      {
+        titulo: 'Decisiones técnicas',
+        lista: [
+          'Rendimiento en móvil: modelos con pocos polígonos y escena simple para sostener una buena tasa de cuadros en gama media.',
+          'Sin instalación: toda la aplicación corre en el navegador, sin backend ni descargas.',
+          'Interfaz táctil primero: controles pensados para el dedo, no para el ratón.',
+          'Contenido educativo separado de la lógica, redactado en español.',
         ],
       },
       {
@@ -606,7 +639,7 @@ export const PROYECTOS_DESARROLLO = [
       },
     ],
     lenguajes: ['JavaScript', 'HTML', 'CSS'],
-    herramientas: ['Three.js', 'Blender'],
+    herramientas: ['Three.js', 'WebGL', 'glTF / GLB', 'Blender', 'itch.io'],
     ratio: '10/16',
     capturas: [
       { src: '/portafolio/desarrollo/morphomobile/1.webp',  alt: 'Captura de MorphoMobile' },
@@ -620,14 +653,18 @@ export const PROYECTOS_DESARROLLO = [
       { src: '/portafolio/desarrollo/morphomobile/10.webp', alt: 'Captura de MorphoMobile' },
     ],
   },
+
+  // =====================================================================
+  //  ESTE PORTAFOLIO
+  // =====================================================================
   {
     id: 'portafolio',
     titulo: 'Este portafolio',
-    tipo: 'Experiencia web 3D',
+    tipo: 'Experiencia web 3D en tiempo real',
     color: '#35c7f4',
     resumen:
       'Una habitación 3D interactiva que flota sobre un lago nocturno: en lugar de una página estática, '
-      + 'el portafolio se recorre y se explora.',
+      + 'el portafolio se recorre y se explora. Está hecho con Three.js, shaders propios en GLSL y JavaScript puro, sin frameworks de interfaz.',
     secciones: [
       {
         titulo: 'Qué es',
@@ -649,27 +686,43 @@ export const PROYECTOS_DESARROLLO = [
           + 'recorrerlo desde computadora o celular, con controles de teclado, ratón y táctiles.',
       },
       {
-        titulo: 'Cómo lo hice',
+        titulo: 'Stack técnico',
         lista: [
-          'Escena en Three.js: la habitación se modeló en Blender y se carga como .glb comprimido con Draco.',
-          'Shaders propios en GLSL: cielo, estrellas, agua con reflejos y ondas, ciudad futurista y hologramas.',
-          'Personaje animado por código: caminar, saltar, sentarse, dormir y seguir la cámara con la mirada.',
-          'Búsqueda de rutas sobre una cuadrícula para que la nutria rodee los muebles.',
-          'Interfaz del escritorio en JavaScript, HTML y CSS puros, sin frameworks.',
-          'Visor 3D propio con OrbitControls y tres modos: holograma, real y malla.',
+          'Three.js — motor 3D: escena, cámara, materiales, luces, raycasting para detectar clics y hover, y carga de modelos con GLTFLoader.',
+          'GLSL (shaders de vértices y fragmentos) — cielo con degradado, estrellas parpadeantes, agua con ondas, reflejo y efecto Fresnel, ciudad con ventanas procedurales y hologramas.',
+          'GSAP — línea de tiempo de la intro y recorrido de cámara sobre una curva Bézier, además de la puerta interactiva.',
+          'Blender + formato glTF/GLB con compresión Draco — modelado de la habitación y exportación ligera para la web.',
+          'Nomad Sculpt — esculpido del personaje de la nutria.',
+          'JavaScript (módulos ES), HTML y CSS — toda la interfaz (laptop, tutorial, diálogos, visores) sin librerías de UI ni frameworks.',
+          'Vite — servidor de desarrollo y empaquetado para producción.',
+          'glTF-Transform, meshoptimizer y sharp (Node.js) — script propio que simplifica mallas, cuantiza atributos y comprime texturas a WebP.',
+          'GitHub Actions + GitHub Pages — integración y despliegue continuo: cada push a main compila y publica la web.',
+          'Web3Forms — envío del formulario de contacto al correo sin servidor propio.',
+        ],
+      },
+      {
+        titulo: 'Decisiones técnicas',
+        lista: [
+          'Una sola escena persistente: la habitación, la nutria, los libros y los hologramas son hijos del mismo modelo, así flotan y se balancean juntos.',
+          'Rendimiento en GPU: estrellas, luciérnagas, peces y vehículos usan Points e InstancedMesh con animación calculada en shaders, con muy pocas llamadas de dibujo.',
+          'Animación del personaje por código: el cuerpo se mueve con cuaterniones sobre las poses de reposo del rig y la cara usa clips de expresiones exportados desde Blender y cortados en sub-clips con AnimationMixer.',
+          'Máquina de estados para la nutria (reposo, caminar, saltar, interactuar, saludar) y búsqueda de rutas A* sobre una cuadrícula para rodear los muebles.',
+          'Visor 3D propio con OrbitControls y tres modos de visualización: holograma (shader), real (iluminado) y malla (wireframe).',
+          'Pantalla de carga con un solo porcentaje ponderado y el logo dibujado con trazos SVG animados.',
         ],
       },
       {
         titulo: 'Retos y aprendizajes',
         lista: [
-          'Rendimiento: limitar la resolución, liberar la memoria de la GPU al cerrar cada visor y pausar lo que no se ve.',
-          'Accesibilidad: respeta "reducir movimiento", navegación con teclado y foco controlado en las ventanas.',
-          'Seguridad: el contenido se escapa antes de mostrarse y solo se permiten enlaces https.',
+          'Rendimiento: limitar la resolución, liberar la memoria de la GPU (geometrías, materiales y texturas) al cerrar cada visor y pausar lo que no se ve.',
+          'Accesibilidad: respeta "reducir movimiento", navegación con teclado, foco controlado en las ventanas y lectores de pantalla en los diálogos.',
+          'Seguridad: el contenido se escapa antes de mostrarse como HTML, solo se permiten enlaces https y los juegos incrustados van en iframes con sandbox.',
+          'Detectar piezas de un modelo importado por su forma (la pantalla de la laptop) en lugar de depender de nombres.',
         ],
       },
     ],
     lenguajes: ['JavaScript', 'GLSL', 'HTML', 'CSS'],
-    herramientas: ['Three.js', 'Blender', 'Nomad Sculpt', 'GSAP', 'Vite'],
+    herramientas: ['Three.js', 'GSAP', 'Vite', 'Blender', 'Nomad Sculpt', 'Draco', 'GitHub Actions'],
     ratio: '16/10',
     capturas: [
       { src: '/portafolio/desarrollo/este-portafolio/1.webp', alt: 'Captura de este portafolio' },
@@ -681,6 +734,10 @@ export const PROYECTOS_DESARROLLO = [
       { src: '/portafolio/desarrollo/este-portafolio/7.webp', alt: 'Captura de este portafolio' },
     ],
   },
+
+  // =====================================================================
+  //  CUTIE'S FINDER
+  // =====================================================================
   {
     id: 'cuties-finder',
     titulo: "Cutie's Finder",
@@ -706,11 +763,25 @@ export const PROYECTOS_DESARROLLO = [
         texto: 'A quien quiera pasar un rato corto y ligero. Para mí, fue un paso hacia mi meta de terminar un videojuego completo.',
       },
       {
-        titulo: 'Cómo lo hice',
+        titulo: 'Stack técnico',
         lista: [
-          'Lógica de juego y controles programados en C#.',
-          'Escenas, objetos y mecánicas montadas en Unity.',
+          'Unity — motor de videojuegos: escenas, objetos, física y construcción del juego.',
+          'C# — scripts de la lógica del juego: controles del jugador, interacción con los objetos y reglas de recolección.', // VERIFICAR: ajusta a lo que realmente programaste (movimiento, colisiones, puntaje, etc.)
         ],
+      },
+      {
+        titulo: 'Decisiones técnicas',
+        lista: [
+          'Lógica de juego y controles programados en C#, con scripts asociados a los objetos de la escena.', // VERIFICAR
+          'Escenas, objetos y mecánicas montadas en el editor de Unity.',
+          'Alcance pequeño a propósito: una mecánica central bien terminada antes de añadir más cosas.', // VERIFICAR: quita esta línea si no aplica
+        ],
+      },
+      {
+        titulo: 'Retos y aprendizajes',
+        texto:
+          'Aprendí el flujo completo de un juego en Unity: desde la idea hasta una versión jugable, '
+          + 'y a pensar la mecánica antes de programarla.', // VERIFICAR: reemplaza por tu reto real
       },
     ],
     lenguajes: ['C#'],
@@ -718,12 +789,16 @@ export const PROYECTOS_DESARROLLO = [
     ratio: '16/10',
     capturas: [],
   },
+
+  // =====================================================================
+  //  CLINICA WEB
+  // =====================================================================
   {
     id: 'clinica-web',
     titulo: 'Clínica Web',
-    tipo: 'Sistema de Gestión Médica',
+    tipo: 'Sistema de gestión médica multiclínica',
     color: '#1EB5E9',
-    resumen: 'Sistema multiclínica de historias clínicas e inventario, diseñado para hospitales y centros de salud.',
+    resumen: 'Sistema web multiclínica de historias clínicas e inventario, con una base de datos aislada por clínica, diseñado para hospitales y centros de salud.',
     secciones: [
       {
         titulo: 'Qué es',
@@ -734,9 +809,8 @@ export const PROYECTOS_DESARROLLO = [
       {
         titulo: 'Qué problema resuelve',
         texto:
-          'Centraliza la operación médica y administrativa. Su arquitectura "multi-tenant" permite que varias '
-          + 'clínicas usen el mismo sistema con total privacidad, aislando los datos de cada una en bases de datos '
-          + 'separadas y permitiendo el reconocimiento seguro de pacientes por cédula.',
+          'Centraliza la operación médica y administrativa. Su arquitectura multi-tenant (varias clínicas en un mismo sistema) '
+          + 'aísla los datos de cada una en bases de datos separadas, y permite el reconocimiento seguro de pacientes por cédula.',
       },
       {
         titulo: 'A quién beneficia',
@@ -745,13 +819,27 @@ export const PROYECTOS_DESARROLLO = [
           + 'seguro y adaptado a las normativas de salud, sin pagar por funciones de facturación que no usan.',
       },
       {
-        titulo: 'Cómo lo hice',
+        titulo: 'Stack técnico',
         lista: [
-          'Backend robusto con Python, FastAPI y SQLAlchemy para conexiones seguras a múltiples bases de datos MariaDB.',
-          'Generación de reportes médicos en PDF, tanto privados para la clínica como de fácil lectura para el paciente.',
-          'Gestión de archivos físicos y fotos de pacientes guardados de forma segura fuera de la carpeta pública.',
-          'Integración de un modelo 3D del ojo con Three.js para la portada pública.',
-          'Control de accesos y permisos por roles, con registro de auditoría para cumplir normativas.',
+          'Python — lenguaje del backend y de la lógica de negocio.',
+          'FastAPI — framework web del backend: rutas, manejo de peticiones y respuestas del sistema.',
+          'SQLAlchemy (ORM) — acceso a datos desde Python y conexión a varias bases de datos al mismo tiempo (una por clínica).',
+          'MariaDB — base de datos relacional donde se guardan historias clínicas, inventario y usuarios de cada clínica.',
+          'SQL — modelado de tablas, relaciones y consultas.',
+          'Jinja2 — plantillas HTML renderizadas en el servidor para las pantallas del sistema.',
+          'HTML, CSS y JavaScript — interfaz de usuario y comportamiento en el cliente.',
+          'Three.js — modelo 3D del ojo en la portada pública.',
+        ],
+      },
+      {
+        titulo: 'Decisiones técnicas',
+        lista: [
+          'Arquitectura multi-tenant con una base de datos por clínica: cada conexión se resuelve según la clínica, para que los datos nunca se mezclen.',
+          'Reconocimiento de pacientes por cédula entre módulos, de forma segura.',
+          'Control de acceso basado en roles (permisos distintos para médicos, enfermería y administración) con registro de auditoría para cumplir normativas.',
+          'Reportes médicos en PDF: versión privada para la clínica y versión de lectura sencilla para el paciente.', // VERIFICAR: añade el nombre de la librería de PDF que usaste (por ejemplo ReportLab o WeasyPrint)
+          'Archivos físicos y fotos de pacientes guardados fuera de la carpeta pública, servidos solo a usuarios autorizados.',
+          'Gestión segura de sesiones para proteger la información sensible.',
         ],
       },
       {
@@ -761,8 +849,8 @@ export const PROYECTOS_DESARROLLO = [
           + 'También fue un gran aprendizaje manejar la seguridad de las sesiones y los archivos sensibles de los pacientes.',
       },
     ],
-    lenguajes: ['Python', 'HTML', 'CSS', 'JavaScript', 'SQL'],
-    herramientas: ['FastAPI', 'MariaDB', 'SQLAlchemy', 'Jinja2', 'Three.js'],
+    lenguajes: ['Python', 'SQL', 'JavaScript', 'HTML', 'CSS'],
+    herramientas: ['FastAPI', 'SQLAlchemy', 'MariaDB', 'Jinja2', 'Three.js'],
     ratio: '16/10',
     capturas: [
       { src: '/portafolio/desarrollo/clinica-web/1.webp', alt: 'Captura de Clínica Web' },
@@ -776,12 +864,16 @@ export const PROYECTOS_DESARROLLO = [
       { src: '/portafolio/desarrollo/clinica-web/9.webp', alt: 'Captura de Clínica Web' },
     ],
   },
+
+  // =====================================================================
+  //  CONTROL DE LICENCIAS
+  // =====================================================================
   {
     id: 'control-licencias',
     titulo: 'Control de Licencias',
-    tipo: 'API y Panel de Administración',
+    tipo: 'API REST y panel de administración (PWA)',
     color: '#f0b429',
-    resumen: 'Servidor de licencias empresariales con panel web (PWA) para gestionar el acceso de empresas y validar claves.',
+    resumen: 'Servidor de licencias empresariales con una API REST en FastAPI y un panel web instalable (PWA) para gestionar el acceso de empresas y validar claves.',
     secciones: [
       {
         titulo: 'Qué es',
@@ -802,17 +894,35 @@ export const PROYECTOS_DESARROLLO = [
           + 'requieren gestionar el acceso de sus empleados a herramientas específicas.',
       },
       {
-        titulo: 'Cómo lo hice',
+        titulo: 'Stack técnico',
         lista: [
-          'API REST con endpoints públicos para validación y endpoints protegidos por token para administración.',
-          'Seguridad basada en hashing de contraseñas con bcrypt para proteger las claves de las empresas.',
-          'Panel de administración web responsivo construido como PWA (instalable en el celular).',
-          'Generación automática de la base de datos y la estructura de tablas mediante un script de instalación.',
+          'Python — lenguaje del backend.',
+          'FastAPI — framework de la API REST: endpoints públicos de validación y endpoints de administración.',
+          'SQLAlchemy (ORM) — modelos y acceso a la base de datos desde Python.',
+          'MySQL — base de datos relacional con las empresas, claves y estados de licencia.',
+          'bcrypt — hashing de las claves secretas de las empresas, para no guardarlas en texto plano.',
+          'JavaScript, HTML y CSS — panel de administración responsivo.',
+          'PWA (Aplicación Web Progresiva) — el panel se puede instalar en el celular como una app.', // VERIFICAR: confirma si usaste manifest y service worker
         ],
       },
+      {
+        titulo: 'Decisiones técnicas',
+        lista: [
+          'API REST con dos niveles de acceso: endpoints públicos para validar licencias y endpoints de administración protegidos por token.', // VERIFICAR: si el token es JWT, escríbelo (autenticación con JWT)
+          'Seguridad de credenciales: las claves de las empresas se guardan como hash con bcrypt; nunca en texto plano.',
+          'Licencias activables y bloqueables en tiempo real, sin tener que emitir un nuevo instalador.',
+          'Script de instalación que crea la base de datos y sus tablas automáticamente, para desplegar el sistema en un servidor nuevo sin pasos manuales.',
+          'Panel de administración responsivo y instalable como PWA.',
+        ],
+      },
+      {
+        titulo: 'Retos y aprendizajes',
+        texto:
+          'Diseñar la validación para que sea rápida y segura a la vez, y separar con claridad lo que es público de lo que solo puede hacer un administrador.', // VERIFICAR: reemplaza por tu reto real
+      },
     ],
-    lenguajes: ['Python', 'HTML', 'JavaScript', 'SQL'],
-    herramientas: ['FastAPI', 'SQLAlchemy', 'MySQL', 'bcrypt'],
+    lenguajes: ['Python', 'SQL', 'JavaScript', 'HTML', 'CSS'],
+    herramientas: ['FastAPI', 'SQLAlchemy', 'MySQL', 'bcrypt', 'PWA'],
     ratio: '1/1',
     capturas: [
       { src: '/portafolio/desarrollo/control-licencias/1.webp', alt: 'Captura de Control de Licencias' },
@@ -822,12 +932,16 @@ export const PROYECTOS_DESARROLLO = [
       { src: '/portafolio/desarrollo/control-licencias/5.webp', alt: 'Captura de Control de Licencias' },
     ],
   },
+
+  // =====================================================================
+  //  WEB PROMOCIONAL OFTALMOLOGICA
+  // =====================================================================
   {
     id: 'web-clinica-oftalmologica',
     titulo: 'Web Promocional Oftalmológica',
-    tipo: 'Sitio Web Corporativo',
+    tipo: 'Sitio web corporativo con 3D',
     color: '#22d3a7',
-    resumen: 'Sitio web promocional para una clínica oftalmológica, destacando servicios, especialistas y tecnología.',
+    resumen: 'Sitio web promocional para una clínica oftalmológica, con diseño responsivo y un modelo 3D del ojo, que destaca servicios, especialistas y tecnología.',
     secciones: [
       {
         titulo: 'Qué es',
@@ -846,13 +960,28 @@ export const PROYECTOS_DESARROLLO = [
         texto: 'A la clínica, mejorando su imagen de marca y atrayendo nuevos pacientes; y a los usuarios, que encuentran información médica clara y accesible.',
       },
       {
-        titulo: 'Cómo lo hice',
+        titulo: 'Stack técnico',
         lista: [
-          'Diseño moderno y responsivo adaptado a la identidad visual de la clínica.',
-          'Secciones interactivas para servicios, cuerpo médico y contacto.',
-          'Implementación de un slider 3D con Three.js para mostrar un modelo del ojo humano en la portada.',
-          'Desarrollo frontend puro con HTML, CSS y JavaScript optimizado para carga rápida.',
+          'HTML — estructura semántica de las secciones: servicios, cuerpo médico y contacto.',
+          'CSS — diseño responsivo adaptado a la identidad visual de la clínica, para computadora y móvil.',
+          'JavaScript — interactividad de las secciones y del formulario de citas.',
+          'Three.js — slider 3D con un modelo del ojo humano en la portada.',
+          'Figma — diseño y prototipo de la interfaz antes de programarla.',
         ],
+      },
+      {
+        titulo: 'Decisiones técnicas',
+        lista: [
+          'Frontend puro (HTML, CSS y JavaScript, sin frameworks) optimizado para una carga rápida.',
+          'Diseño primero en Figma y luego implementación fiel, respetando la identidad visual de la clínica.',
+          'Modelo 3D del ojo en la portada como elemento diferenciador, cuidando que no afecte el tiempo de carga.', // VERIFICAR: confirma si optimizaste el modelo (por ejemplo, tamaño o compresión)
+          'Formulario de citas y presupuestos para convertir visitas en contactos.',
+        ],
+      },
+      {
+        titulo: 'Retos y aprendizajes',
+        texto:
+          'Integrar un modelo 3D en una web corporativa sin sacrificar velocidad ni claridad, y traducir un diseño de Figma a una página responsiva.', // VERIFICAR: reemplaza por tu reto real
       },
     ],
     lenguajes: ['HTML', 'CSS', 'JavaScript'],
